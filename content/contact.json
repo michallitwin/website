@@ -3,9 +3,9 @@
   "heading": "Have a role or a project in mind?",
   "intro": "Send me a message.",
   "links": [
-    { "label": "LinkedIn", "url": "[PLACEHOLDER]" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/micha%C5%82-litwin-472942241/" },
     { "label": "GitHub", "url": "https://github.com/michallitwin" },
-    { "label": "Email", "url": "[PLACEHOLDER]" }
+    { "label": "Email", "url": "mailto:litwinmichal4@gmail.com" }
   ],
   "form": {
     "endpoint": "[PLACEHOLDER]",

@@ -17,7 +17,7 @@ export function Contact({ contact, number }: { contact: Content["contact"]; numb
                 {isPlaceholder(link.url) ? (
                   <span className={row}>{link.label} <Value>{link.url}</Value></span>
                 ) : (
-                  <a href={link.url} target="_blank" rel="noreferrer" className={`${row} transition-colors hover:text-fg`}>
+                  <a href={link.url} target={link.url.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" className={`${row} transition-colors hover:text-fg`}>
                     {link.label}
                     <ArrowUpRight size={16} aria-hidden />
                   </a>
