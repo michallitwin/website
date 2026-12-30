@@ -1,0 +1,24 @@
+{
+  "label": "Projects",
+  "heading": "Built, tested, measured.",
+  "allLink": { "label": "All repositories", "url": "https://github.com/michallitwin" },
+  "projects": [
+    {
+      "name": "TechNova RAG Agent",
+      "text": "A customer support agent for an electronics store. It searches store policies (Chroma) and looks up orders in SQLite. It runs on a local LLM through Ollama, with a FastAPI backend and an evaluation suite. I wrote a ReAct loop by hand and compared it with a LangGraph version.",
+      "tags": ["RAG", "ReAct", "LangGraph", "Chroma", "SQLite", "Ollama", "FastAPI"],
+      "visual": { "type": "flow", "input": "Question", "core": "ReAct agent", "tools": ["Policies · Chroma", "Orders · SQLite"], "output": "Answer" },
+      "links": [{ "label": "Code", "url": "https://github.com/michallitwin/technova-rag-agent" }]
+    },
+    {
+      "name": "PhishGuard Live",
+      "text": "Detects phishing domains with XGBoost. FastAPI, a Streamlit demo, Docker and CI. A scheduled GitHub Actions workflow collects phishing URL history for future training.",
+      "tags": ["XGBoost", "FastAPI", "Streamlit", "Docker", "CI", "GitHub Actions"],
+      "visual": { "type": "metrics", "caption": "Test set", "metrics": [{ "name": "F1", "value": 0.79 }, { "name": "ROC-AUC", "value": 0.94 }] },
+      "links": [
+        { "label": "Code", "url": "https://github.com/michallitwin/phishguard-live" },
+        { "label": "Live demo", "url": "https://phishguard-live.streamlit.app/" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Journey",
+  "intro": "From accounting and economics to AI/ML engineering.",
+  "steps": [
+    { "title": "Corporate accounting intern", "place": "E-report, Warsaw", "period": "[PLACEHOLDER]" },
+    { "title": "Economics studies", "place": "Cardinal Stefan Wyszyński University (UKSW)", "period": "Since October 2024" },
+    { "title": "Moved into AI/ML engineering", "detail": "Built TechNova and PhishGuard Live.", "period": "[PLACEHOLDER]" }
+  ]
+}

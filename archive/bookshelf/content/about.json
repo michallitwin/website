@@ -1,0 +1,10 @@
+{
+  "title": "About",
+  "intro": "I'm Michał, an economics student from Warsaw moving into AI/ML engineering.",
+  "facts": [
+    { "label": "Based in", "value": "Warsaw, Poland" },
+    { "label": "Studying", "value": "Economics (Bachelor's, expected 2027), Cardinal Stefan Wyszyński University" },
+    { "label": "Looking for", "value": "Junior or intern AI/ML Engineer roles" },
+    { "label": "Spare time", "value": "Trading markets" }
+  ]
+}

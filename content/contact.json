@@ -1,0 +1,22 @@
+{
+  "label": "Contact",
+  "heading": "Have a role or a project in mind?",
+  "intro": "Send me a message.",
+  "links": [
+    { "label": "LinkedIn", "url": "[PLACEHOLDER]" },
+    { "label": "GitHub", "url": "https://github.com/michallitwin" },
+    { "label": "Email", "url": "[PLACEHOLDER]" }
+  ],
+  "form": {
+    "endpoint": "[PLACEHOLDER]",
+    "name": { "label": "Your name", "placeholder": "Jan Kowalski" },
+    "email": { "label": "Your email", "placeholder": "you@example.com" },
+    "subject": { "label": "Subject", "placeholder": "What is it about?" },
+    "message": { "label": "Message", "placeholder": "Write your message here" },
+    "submit": "Send message",
+    "sending": "Sending…",
+    "sent": "Thanks, your message was sent.",
+    "failed": "The message was not sent. Please try again.",
+    "notConnected": "This form is not connected yet."
+  }
+}

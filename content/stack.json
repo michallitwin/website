@@ -1,0 +1,12 @@
+{
+  "label": "Stack",
+  "heading": "What I work with.",
+  "allLabel": "All",
+  "groups": [
+    { "name": "Languages & backend", "tools": ["Python", "SQL", "FastAPI", "Pydantic"] },
+    { "name": "ML & data", "tools": ["XGBoost", "scikit-learn", "pandas", "NumPy", "Streamlit"] },
+    { "name": "LLM", "tools": ["RAG", "LangGraph", "Chroma", "Ollama"] },
+    { "name": "Tools", "tools": ["Git", "GitHub Actions", "Docker", "pytest", "Ruff", "uv", "Claude Code"] }
+  ],
+  "learning": { "name": "Currently learning", "tools": ["AWS", "PyTorch"] }
+}

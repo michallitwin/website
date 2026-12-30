@@ -1,0 +1,16 @@
+{
+  "label": "About",
+  "heading": "Economist's questions, engineer's tools.",
+  "lead": "I care about *evaluation* as much as about *building.*",
+  "paragraphs": [
+    "I am a 21-year-old **economics student** in Warsaw moving into **AI/ML engineering**. Economics taught me to ask **what a result really means**, so I care about evaluation as much as about building.",
+    "Outside of projects I **trade the markets**, and in the long run I want to **build something of my own**."
+  ],
+  "photo": "[PLACEHOLDER]",
+  "role": "AI/ML · Warsaw",
+  "facts": [
+    { "label": "Based in", "value": "Warsaw, Poland" },
+    { "label": "Speaks", "value": "Polish (native)" },
+    { "label": "English", "value": "[PLACEHOLDER]" }
+  ]
+}

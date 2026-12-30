@@ -1,0 +1,30 @@
+{
+  "title": "Projects",
+  "intro": "Two projects I built while moving into AI/ML engineering.",
+  "projects": [
+    {
+      "name": "TechNova",
+      "summary": "A customer support agent for an electronics store. It combines RAG over store policies with order lookup.",
+      "highlights": [
+        "RAG over store policies (Chroma) and order lookup in SQLite",
+        "A hand-written ReAct loop and a LangGraph version",
+        "FastAPI backend with a local LLM through Ollama",
+        "An evaluation suite"
+      ],
+      "links": [{ "label": "Code", "url": "https://github.com/michallitwin/technova-rag-agent" }]
+    },
+    {
+      "name": "PhishGuard Live",
+      "summary": "Detects phishing domains with XGBoost.",
+      "highlights": [
+        "FastAPI service and a Streamlit demo",
+        "Docker and CI",
+        "A scheduled GitHub Actions workflow that collects phishing URL history"
+      ],
+      "links": [
+        { "label": "Code", "url": "https://github.com/michallitwin/phishguard-live" },
+        { "label": "Demo", "url": "https://phishguard-live.streamlit.app/" }
+      ]
+    }
+  ]
+}

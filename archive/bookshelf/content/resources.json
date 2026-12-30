@@ -1,0 +1,9 @@
+{
+  "title": "Resources",
+  "intro": "Books and materials I'm learning AI/ML engineering from.",
+  "resources": [
+    { "title": "AI Engineering", "author": "Chip Huyen", "status": "read" },
+    { "title": "Deep Learning with Python", "author": "François Chollet", "status": "studying" },
+    { "title": "GPT materials", "author": "Andrej Karpathy", "status": "studying" }
+  ]
+}

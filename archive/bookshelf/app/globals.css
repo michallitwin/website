@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+ * One pixel grid for the whole page. --px is the size of one art pixel. It is always
+ * rounded to whole device pixels, so every edge stays sharp.
+ */
+:root {
+  --step: 1px;
+  --scene-w: 300;
+  --scene-h: 152;
+  --px: max(var(--step), round(down, min(100vw / var(--scene-w), 100svh / var(--scene-h)), var(--step)));
+}
+@media (min-resolution: 1.25dppx) { :root { --step: 0.8px; } }
+@media (min-resolution: 1.5dppx) { :root { --step: calc(1px / 1.5); } }
+@media (min-resolution: 1.75dppx) { :root { --step: calc(1px / 1.75); } }
+@media (min-resolution: 2dppx) { :root { --step: 0.5px; } }
+@media (min-resolution: 3dppx) { :root { --step: calc(1px / 3); } }
+
+@media (max-aspect-ratio: 9/10) {
+  :root { --scene-w: 180; --scene-h: 258; }
+}
+
+body {
+  background: var(--wall);
+}
+
+/* The scene box is centred on the wall, on whole pixels. */
+.scene {
+  position: absolute;
+  width: calc(var(--px) * var(--scene-w));
+  height: calc(var(--px) * var(--scene-h));
+  left: round(down, calc((100% - var(--px) * var(--scene-w)) / 2), var(--step));
+  top: round(down, calc((100% - var(--px) * var(--scene-h)) / 2), var(--step));
+}
+
+/* Placed by art-pixel coordinates; each arrangement has its own pair. */
+.placed {
+  position: absolute;
+  left: calc(var(--px) * var(--wide-x));
+  top: calc(var(--px) * var(--wide-y));
+}
+.only-tall { display: none; }
+@media (max-aspect-ratio: 9/10) {
+  .placed {
+    left: calc(var(--px) * var(--tall-x));
+    top: calc(var(--px) * var(--tall-y));
+  }
+  .only-wide { display: none; }
+  .only-tall { display: block; }
+}
+
+/* Lifting moves in whole art pixels, so it never leaves the grid. */
+.lift {
+  transition: transform 140ms steps(4, end);
+}
+.lift[data-lifted="true"] {
+  transform: translateY(calc(var(--px) * -4));
+}
+
+.pickable {
+  cursor: pointer;
+  outline: none;
+}
+/* A lifted item keeps its old bottom edge hoverable, so it does not flicker. */
+.pickable[data-lifted="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: calc(var(--px) * 4);
+}
+.pickable:focus-visible {
+  box-shadow: 0 0 0 var(--px) var(--paper), 0 0 0 calc(var(--px) * 2) var(--ink);
+}
+
+/* Reduced motion: nothing moves, the picked item gets an outline instead. */
+@media (prefers-reduced-motion: reduce) {
+  .lift { transition: none; }
+  .lift[data-lifted="true"] { transform: none; }
+  .pickable[data-lifted="true"] {
+    box-shadow: 0 0 0 var(--px) var(--paper), 0 0 0 calc(var(--px) * 2) var(--ink);
+  }
+}

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root {
+  --bg: #09090b;
+  --fg: #ededef;
+  --muted: #8f8f98;
+  --line: rgb(255 255 255 / 0.09);
+  --card: rgb(255 255 255 / 0.035);
+  --inset: #0a0a0d;
+  --glow: rgb(110 60 200 / 0.13);
+  --grid: rgb(255 255 255 / 0.045);
+  --violet: #b066ff;
+  --orange: #ff7a3d;
+  --node: 235 235 245;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #fafafa;
+  --fg: #18181b;
+  --muted: #62626c;
+  --line: rgb(0 0 0 / 0.12);
+  --card: rgb(255 255 255 / 0.75);
+  --inset: #f3f3f5;
+  --glow: rgb(150 90 240 / 0.12);
+  --grid: rgb(0 0 0 / 0.05);
+  --violet: #8a3ee0;
+  --orange: #d9531a;
+  --node: 40 40 55;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-inset: var(--inset);
+  --color-violet: var(--violet);
+  --color-orange: var(--orange);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+section[id] { scroll-margin-top: -40px; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+button { cursor: pointer; }
+
+/* Fixed grid and glow behind the whole page */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.backdrop::before,
+.backdrop::after { content: ""; position: absolute; inset: 0; }
+.backdrop::before { background: radial-gradient(420px circle at 50% 32%, var(--glow), transparent); }
+.backdrop::after {
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 64px 64px;
+  mask-image: radial-gradient(440px circle at 50% 30%, #000, transparent);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@utility card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+@utility brand-line {
+  background: linear-gradient(90deg, var(--violet), #e8709a, var(--orange));
+}
+@utility brand-text {
+  background: linear-gradient(90deg, var(--violet), #e8709a, var(--orange));
+  background-clip: text;
+  color: transparent;
+}
+
+.name-gradient {
+  background: linear-gradient(90deg, #d9689f, var(--orange) 38%, #e8707f 65%, #b45fe0, #d9689f) 0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+.scroll-progress { transform: scaleX(0); transform-origin: left; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: grow-x linear both; animation-timeline: scroll(root); }
+}
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+
+/* Everything that moves by itself lives here, so reduced motion turns it all off. */
+@media (prefers-reduced-motion: no-preference) {
+  .name-gradient { animation: drift 9s ease-in-out infinite alternate; }
+  .marquee-track { animation: slide 38s linear infinite; }
+  .marquee-track.reverse { animation-direction: reverse; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .auto-progress { animation: grow-x 9s linear both; }
+  .explorer:hover .auto-progress,
+  .explorer:focus-within .auto-progress { animation-play-state: paused; }
+  .scroll-tick { animation: tick 2.2s ease-in-out infinite; }
+  .panel-in { animation: rise 0.45s ease-out both; }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@keyframes drift { to { background-position: 100% 0; } }
+@keyframes slide { to { transform: translateX(-25%); } }
+@keyframes tick { from { transform: translateY(-100%); } to { transform: translateY(320%); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+@utility wrap {
+  width: 100%;
+  max-width: 1296px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}

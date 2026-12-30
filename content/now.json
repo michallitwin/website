@@ -1,0 +1,26 @@
+{
+  "label": "What I do now",
+  "heading": "From economics to AI/ML engineering.",
+  "intro": "I am moving from economics into AI/ML engineering. I build end-to-end projects: data, model, API, tests and deployment. I am looking for a junior or intern AI/ML Engineer role.",
+  "process": {
+    "label": "How I work",
+    "hint": "Hover a step",
+    "steps": [
+      { "name": "Problem", "text": "Decide what question the system has to answer, and what a useful answer looks like." },
+      { "name": "Data", "text": "Collect the data, clean it and check what it can and cannot tell me." },
+      { "name": "Build", "text": "Start with a simple version that works end to end, then add to it." },
+      { "name": "Evaluate", "text": "Measure the result on examples the system has not seen before." },
+      { "name": "Ship", "text": "Put it behind an API or a demo that other people can try." },
+      { "name": "Improve", "text": "Look at what went wrong, fix it and measure again." }
+    ]
+  },
+  "build": {
+    "label": "What I build",
+    "items": [
+      { "icon": "agent", "name": "LLM agents and RAG", "text": "Answers grounded in documents and database records." },
+      { "icon": "model", "name": "ML classifiers", "text": "From raw data to a served model." },
+      { "icon": "api", "name": "Backend APIs", "text": "FastAPI with input validation." },
+      { "icon": "test", "name": "Testing and evaluation", "text": "Golden sets, unit tests and CI." }
+    ]
+  }
+}

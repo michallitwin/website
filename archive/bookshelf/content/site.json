@@ -1,0 +1,13 @@
+{
+  "name": "Michał Litwin",
+  "title": "Michał Litwin | Economics student moving into AI/ML engineering",
+  "description": "Personal website of Michał Litwin, an economics student in Warsaw looking for junior or intern AI/ML Engineer roles.",
+  "shelfLabel": "Bookshelf: pick a book to read a section",
+  "envelopeLabel": "Contact",
+  "links": [
+    { "label": "GitHub", "text": "michallitwin", "url": "https://github.com/michallitwin" },
+    { "label": "Instagram", "text": "@mlitwin.ai", "url": "https://www.instagram.com/mlitwin.ai" },
+    { "label": "LinkedIn", "text": "[PLACEHOLDER]", "url": "[PLACEHOLDER]" },
+    { "label": "Email", "text": "[PLACEHOLDER]", "url": "[PLACEHOLDER]" }
+  ]
+}

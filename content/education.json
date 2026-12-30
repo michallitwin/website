@@ -1,0 +1,8 @@
+{
+  "label": "Education",
+  "heading": "What I study.",
+  "items": [
+    { "period": "Oct 2024 - expected 2027", "name": "Bachelor's in Economics", "place": "Cardinal Stefan Wyszyński University in Warsaw" },
+    { "period": "In progress", "name": "Bachelor's thesis", "place": "Economics and LLMs", "text": "Whether LLMs behave like homo oeconomicus." }
+  ]
+}

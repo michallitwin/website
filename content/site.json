@@ -1,0 +1,24 @@
+{
+  "firstName": "Michał",
+  "lastName": "Litwin",
+  "title": "Michał Litwin | Building AI projects",
+  "description": "Economics student in Warsaw moving into AI/ML engineering. Looking for a junior or intern AI/ML Engineer role.",
+  "menu": [
+    { "label": "Projects", "target": "projects" },
+    { "label": "Stack", "target": "stack" },
+    { "label": "Experience", "target": "experience" },
+    { "label": "Education", "target": "education" },
+    { "label": "About", "target": "about" },
+    { "label": "Contact", "target": "contact" }
+  ],
+  "status": { "tag": "Currently", "text": "Economics student at UKSW,", "strong": "building AI projects" },
+  "tagline": "I build AI systems and measure whether they actually work.",
+  "contactButton": "Get in touch",
+  "resume": { "label": "Download résumé", "shortLabel": "Résumé", "file": "[PLACEHOLDER]" },
+  "menuLabel": "Menu",
+  "sectionsLabel": "Sections",
+  "themeLabel": "Switch between light and dark theme",
+  "scrollHint": "Scroll",
+  "networkHint": "Move your mouse over the network",
+  "footer": { "timeLabel": "Warsaw time", "timeZone": "Europe/Warsaw", "builtWith": "Built with Next.js & Tailwind", "backToTop": "Back to top" }
+}
