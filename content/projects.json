@@ -19,6 +19,22 @@
         { "label": "Code", "url": "https://github.com/michallitwin/phishguard-live" },
         { "label": "Live demo", "url": "https://phishguard-live.streamlit.app/" }
       ]
+    },
+    {
+      "name": "TadeuszGPT",
+      "text": "A small character-level GPT, built from scratch in PyTorch and trained on Adam Mickiewicz's Pan Tadeusz. I wrote it to understand what happens inside a transformer. It also has LoRA and int8 quantization written from scratch.",
+      "tags": ["PyTorch", "Transformer", "Self-attention", "LoRA", "Quantization"],
+      "visual": {
+        "type": "metrics",
+        "caption": "Validation loss, lower is better",
+        "scale": 2.56,
+        "metrics": [
+          { "name": "Bigram baseline", "value": 2.56 },
+          { "name": "First version, 165k parameters", "value": 1.92 },
+          { "name": "Version 2, 633k parameters", "value": 1.68 }
+        ]
+      },
+      "links": [{ "label": "Code", "url": "https://github.com/michallitwin/tadeusz-gpt" }]
     }
   ]
 }

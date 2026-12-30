@@ -14,7 +14,7 @@
   "status": { "tag": "Currently", "text": "Economics student at UKSW,", "strong": "building AI projects" },
   "tagline": "I build AI systems and measure whether they actually work.",
   "contactButton": "Get in touch",
-  "resume": { "label": "Download résumé", "shortLabel": "Résumé", "file": "[PLACEHOLDER]" },
+  "resume": { "label": "Download resume", "shortLabel": "Resume", "file": "[PLACEHOLDER]" },
   "menuLabel": "Menu",
   "sectionsLabel": "Sections",
   "themeLabel": "Switch between light and dark theme",

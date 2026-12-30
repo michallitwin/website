@@ -69,8 +69,10 @@ const schemas = {
             z.strictObject({
               type: z.literal("metrics"),
               caption: text,
-              metrics: z.array(z.strictObject({ name: text, value: z.number().min(0).max(1) })).min(1).max(3),
-            }),
+              /** The value that fills a whole bar. */
+              scale: z.number().positive().default(1),
+              metrics: z.array(z.strictObject({ name: text, value: z.number().min(0) })).min(1).max(3),
+            }).refine((v) => v.metrics.every((m) => m.value <= v.scale), { message: "a metric is larger than scale (1 unless set)" }),
           ]),
           links: z.array(link),
         }),

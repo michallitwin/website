@@ -4,7 +4,7 @@ type Visual = Content["projects"]["projects"][number]["visual"];
 
 export function ProjectVisual({ visual }: { visual: Visual }) {
   return (
-    <div className="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-xl border border-line bg-inset bg-[radial-gradient(var(--line)_1.2px,transparent_1.2px)] bg-size-[34px_34px] p-6">
+    <div className={`relative grid place-items-center ${visual.type === "flow" ? "aspect-[16/10]" : "sm:aspect-[16/10]"} overflow-hidden rounded-xl border border-line bg-inset bg-[radial-gradient(var(--line)_1.2px,transparent_1.2px)] bg-size-[34px_34px] p-6`}>
       {visual.type === "flow" ? <Flow visual={visual} /> : <Metrics visual={visual} />}
     </div>
   );
@@ -35,15 +35,15 @@ function Metrics({ visual }: { visual: Extract<Visual, { type: "metrics" }> }) {
   return (
     <div className="w-full max-w-md">
       <p className="eyebrow text-[10px]">{visual.caption}</p>
-      <dl className="mt-5 grid gap-6">
+      <dl className="mt-3 grid gap-2.5 sm:mt-5 sm:gap-6">
         {visual.metrics.map((metric, i) => (
           <div key={metric.name}>
             <div className="flex items-baseline justify-between">
               <dt className="text-sm text-muted">{metric.name}</dt>
-              <dd className="text-3xl font-medium tracking-tight tabular-nums sm:text-4xl">{metric.value.toFixed(2)}</dd>
+              <dd className="text-2xl font-medium tracking-tight tabular-nums sm:text-4xl">{metric.value.toFixed(2)}</dd>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
-              <div className={`h-full rounded-full ${i % 2 ? "bg-orange" : "bg-violet"}`} style={{ width: `${metric.value * 100}%` }} />
+            <div className="mt-1 h-1.5 sm:mt-2 overflow-hidden rounded-full bg-line">
+              <div className={`h-full rounded-full ${i % 2 ? "bg-orange" : "bg-violet"}`} style={{ width: `${(metric.value / visual.scale) * 100}%` }} />
             </div>
           </div>
         ))}
