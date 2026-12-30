@@ -67,6 +67,27 @@ button { cursor: pointer; }
   mask-image: radial-gradient(440px circle at 50% 30%, #000, transparent);
 }
 
+/* The network sits behind every section and gets quieter once the text starts */
+.globe {
+  --quiet: 0.25;
+  position: fixed;
+  z-index: -1;
+  top: 50%;
+  left: 70%;
+  width: 150vw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0.35;
+}
+@media (min-width: 1024px) {
+  .globe { --loud: 1; --quiet: 0.4; left: 82%; width: 74vw; opacity: 0.55; }
+}
+@supports (animation-timeline: scroll()) {
+  .globe { animation: quiet linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+}
+@keyframes quiet { from { opacity: var(--loud, 0.5); } to { opacity: var(--quiet); } }
+
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -78,6 +99,7 @@ button { cursor: pointer; }
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--card);
+  backdrop-filter: blur(9px);
 }
 @utility chip {
   display: inline-flex;

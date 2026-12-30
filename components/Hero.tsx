@@ -1,14 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import type { Content } from "@/lib/content";
-import { Network } from "./Network";
 import { Resume } from "./Resume";
 
 export function Hero({ site }: { site: Content["site"] }) {
   return (
     <div id="top" className="relative flex min-h-svh items-center overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 aspect-square w-[min(100vw,420px)] -translate-x-1/2 -translate-y-1/2 opacity-45 lg:left-[68%] lg:w-[min(46vw,580px)] lg:-translate-y-[54%] lg:opacity-100">
-        <Network />
-      </div>
       <div className="wrap pointer-events-none relative [&_a]:pointer-events-auto">
         <a href="#now" className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-bg/60 py-1.5 pr-4 pl-2 text-[13px] text-muted transition-colors hover:border-violet/50">
           <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2 py-1 font-mono text-[10px] tracking-wider text-emerald-400 uppercase light:text-emerald-700">

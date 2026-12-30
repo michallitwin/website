@@ -5,6 +5,7 @@ import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Network } from "@/components/Network";
 import { Now } from "@/components/Now";
 import { Projects } from "@/components/Projects";
 import { Stack } from "@/components/Stack";
@@ -19,6 +20,9 @@ export default function Home() {
   return (
     <>
       <div className="backdrop" aria-hidden="true" />
+      <div className="globe" aria-hidden="true">
+        <Network />
+      </div>
       <div className="scroll-progress brand-line fixed inset-x-0 top-0 z-50 h-0.5" aria-hidden="true" />
       <Header site={site} />
       <main>
